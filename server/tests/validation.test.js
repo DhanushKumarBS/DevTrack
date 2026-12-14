@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateCredentials,validateIncident} from '../utils/validation.js';
+const sample={title:'API timeout',description:'Requests fail after deployment.',priority:'High',category:'API',status:'Open'};
+test('valid incident',()=>assert.deepEqual(validateIncident(sample),sample));
+test('invalid priority rejected',()=>assert.throws(()=>validateIncident({...sample,priority:'Urgent'}),/Invalid priority/));
+test('owner injection rejected',()=>assert.throws(()=>validateIncident({...sample,owner:'other'}),/Unknown/));
+test('empty patch rejected',()=>assert.throws(()=>validateIncident({},true),/No fields/));
+test('valid status patch',()=>assert.deepEqual(validateIncident({status:'Resolved'},true),{status:'Resolved'}));
+test('short description rejected',()=>assert.throws(()=>validateIncident({...sample,description:'bad'}),/Description/));
+test('email normalization',()=>assert.equal(validateCredentials({email:' A@EXAMPLE.COM ',password:'password123'}).email,'a@example.com'));
+test('short password rejected',()=>assert.throws(()=>validateCredentials({email:'a@example.com',password:'123'}),/Password/));

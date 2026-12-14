@@ -1,0 +1,1 @@
+Place your own verified application screenshots here: login.png, dashboard.png, create-incident.png, filters.png, test-results.png, and optionally Code0 activity screenshots. Never include passwords, tokens or connection strings.

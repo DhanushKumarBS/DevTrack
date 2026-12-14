@@ -1,0 +1,10 @@
+import {Router} from 'express';
+import {requireAuth} from '../middleware/auth.js';
+import {asyncHandler} from '../utils/http.js';
+import * as c from '../controllers/incidents.js';
+const router=Router();
+router.use(requireAuth);
+router.get('/stats',asyncHandler(c.stats));
+router.route('/').get(asyncHandler(c.list)).post(asyncHandler(c.create));
+router.route('/:id').get(asyncHandler(c.get)).patch(asyncHandler(c.update)).delete(asyncHandler(c.remove));
+export default router;
